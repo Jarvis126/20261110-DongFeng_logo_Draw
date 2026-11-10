@@ -74,9 +74,16 @@ npm run lan        # 构建后在局域网启动，终端会打印「局域网 h
 
 不想装依赖时，也可以只拷贝构建好的 `dist/` 文件夹：`node scripts/serve-lan.mjs dist`（只需要 Node.js，零依赖），或者把 `dist/` 直接放到公司已有的内网 Web 服务器 / NAS 上——构建产物使用相对路径，放在任意子目录下都能打开。
 
-## 部署到 GitHub Pages
+## GitHub 自动构建与 Pages
 
-仓库自带 `.github/workflows/deploy-pages.yml`：推送到 GitHub 的 `main` 分支后会自动测试、构建并发布到 GitHub Pages（需在仓库 Settings → Pages 中把 Source 设为「GitHub Actions」；免费账户需要公开仓库）。
+`.github/workflows/ci.yml` 会在每次推送和 Pull Request 时自动运行测试并构建。
+
+发布到 GitHub Pages 默认关闭（私有仓库使用 Pages 需要付费账户，且生成的网站是公开的）。需要时：
+
+1. 仓库 Settings → Pages，把 Source 设为「GitHub Actions」；
+2. Settings → Secrets and variables → Actions → Variables，新建变量 `DEPLOY_PAGES`，值为 `true`。
+
+之后每次推送到 `main` 都会自动更新网站。
 
 ## 目录结构
 
