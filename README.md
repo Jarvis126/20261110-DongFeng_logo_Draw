@@ -61,6 +61,23 @@ npm test           # 几何校验：对称性、相切、1x 间隙、同心圆
 npm run build      # 类型检查 + 生产构建到 dist/
 ```
 
+## 局域网访问
+
+让同一 Wi-Fi / 局域网里的电脑和手机都能打开：在局域网中的一台电脑上运行
+
+```bash
+npm install
+npm run lan        # 构建后在局域网启动，终端会打印「局域网 http://192.168.x.x:5391」地址
+```
+
+把终端里显示的「局域网」地址发给同事即可；保持窗口开着就能访问，按 Ctrl+C 停止。端口被占用时会自动顺延（5392、5393…）。首次运行若系统弹出防火墙提示，请允许「专用网络」访问。
+
+不想装依赖时，也可以只拷贝构建好的 `dist/` 文件夹：`node scripts/serve-lan.mjs dist`（只需要 Node.js，零依赖），或者把 `dist/` 直接放到公司已有的内网 Web 服务器 / NAS 上——构建产物使用相对路径，放在任意子目录下都能打开。
+
+## 部署到 GitHub Pages
+
+仓库自带 `.github/workflows/deploy-pages.yml`：推送到 GitHub 的 `main` 分支后会自动测试、构建并发布到 GitHub Pages（需在仓库 Settings → Pages 中把 Source 设为「GitHub Actions」；免费账户需要公开仓库）。
+
 ## 目录结构
 
 ```
